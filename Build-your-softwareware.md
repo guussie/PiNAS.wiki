@@ -4,7 +4,7 @@ This guide assumes that you have a basic understanding of how to set up your Ras
 
 In this guide I use an Apple Mac to set up the Raspberry Pi. You can find many instructions how to do the same using a Windows based computer.
 
-Flash the SD Card
+### Flash the SD Card
 
 download wheezy-raspbian from here:
 
@@ -34,7 +34,7 @@ Type the following command:
 Remove the SD Card
 
 
-First start of the Raspberry Pi
+### First start of the Raspberry Pi
 
 Put the SD card in your Raspberry Pi, connect the Raspberry Pi to your network using an ethernet cable and power up  the Raspberry Pi.
 
@@ -48,7 +48,7 @@ when asked for the password, type:
 
 	raspberry
 
-Configure RPi
+### Configure RPi
 
 Type the following command:
 
@@ -66,7 +66,7 @@ Save the changes by rebooting the Raspberry Pi.
 Once rebooted, log in to the Raspberry Pi again using ssh as described above.
 
 
-Preparing the Raspberry Pi for software installation
+### Preparing the Raspberry Pi for software installation
 
 Before we are going to install the necessary software, we need to prepare the Raspberry Pi.
 
@@ -119,7 +119,7 @@ un-comment all printing
 	read only = no	(this way you can copy files to the RPI)
 	browsable = yes
 
-add new section [root]
+add two new sections [root] and [usb]
 	[root]
     		comment = Root
     		path = /
@@ -127,9 +127,6 @@ add new section [root]
     		force user = root
     		force group = root
 
-ctrl-x and Save.
-
-add new section [usb]
 	[usb]
     		comment = Root
     		path = /mnt/usb
@@ -254,3 +251,30 @@ Where volumeName is the previously discovered identifier for OS X partition (dis
 for instance:
 
 sudo diskutil disableJournal /dev/disk2s1
+
+
+### Install Minidlna
+
+Install:
+
+sudo apt-get install minidlna
+
+Configure:
+
+sudo nano /etc/minidlna.conf
+
+Change the media directory to this:
+
+media_dir=/mnt/usb/Movies
+
+Start at boot:
+
+sudo update-rc.d minidlna defaults
+
+Just start it:
+
+sudo service minidlna start
+
+Reload after adding or removing stuff from the hard drive:
+
+sudo service minidlna force-reload
