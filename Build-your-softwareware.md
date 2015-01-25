@@ -36,11 +36,13 @@ Remove the SD Card
 
 First start of the Raspberry Pi
 
-Put the SD card in your Raspberry Pi, connect the Raspberry Pi to your network using an ethernet cable, connect the XMOS USB to I2S card to the Raspberry Pi using an appropriate USB cable, connect the DAC to the USB to I2S card and power up both the Raspberry Pi as well as the DAC.
+Put the SD card in your Raspberry Pi, connect the Raspberry Pi to your network using an ethernet cable and power up  the Raspberry Pi.
 
 Connect to your Raspberry Pi through ssh. Open a Terminal window and type the following command:
 
 	ssh pi@192.168.1.64
+
+(change the IP address for the IP address of your Raspberry Pi)
 
 when asked for the password, type:
 
