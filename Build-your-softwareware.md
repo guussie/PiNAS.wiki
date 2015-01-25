@@ -174,7 +174,12 @@ For a new installation of MinimServer on the Raspberry Pi, do the following:
 Download the file MinimServer-0.8.1-linux-armhf.tar.gz from the Downloads page to the /home/pi directory on your Raspberry Pi.
 
 Open a terminal window from the Raspberry Pi desktop or login via SSH as the 'pi' user.
-Enter the commands:   cd /home/pi   tar xf MinimServer-0.8.2a-linux-armhf.tar   minimserver/bin/setup
+Enter the commands:
+
+	cd /home/pi
+ 	tar xf MinimServer-0.8.2a-linux-armhf.tar
+	minimserver/bin/setup
+
 If you saved your MinimServer configuration file during a previous uninstallation of MinimServer, your saved configuration file will be migrated to the new MinimServer installation.
 
 The setup command will ask whether you want to enable desktop integration for MinimServer. If you want to configure and manage MinimServer from the Pi desktop, your should enable desktop integration. This puts a MinimServer program icon on the desktop and gives you the option to start MinimServer automatically when the desktop is started. If you want to run MinimServer as a daemon background processs on the Pi and install MinimWatch on another computer to configure and manage MinimServer, you should disable desktop integration.
@@ -185,11 +190,11 @@ The setup command will also ask whether you want to start MinimServer automatica
 
 Reboot with wired ethernet enabled
 
-sudo reboot
+	sudo reboot
 
 On your PC or Mac, start minimwatch and in Properties, set the path to the music library to:
 
-/mnt/usb
+	/mnt/usb
 
 Then Rescan the library.
 
@@ -197,39 +202,39 @@ Then Rescan the library.
 
 create a directory for mounting the usb drive
 
-sudo mkdir /mnt/usb
+	sudo mkdir /mnt/usb
 
 FAT32 Drive
 
 check the correct drive name and formatting type (formatting should be FAT32)
 
-sudo fdisk -l
+	sudo fdisk -l
 
 Edit the fstab file appropriately
 
-sudo nano /etc/fstab
+	sudo nano /etc/fstab
 
 add the following line:
 
-/dev/sda2	/mnt/usb		vfat		rw,defaults	0	0
+	/dev/sda2	/mnt/usb		vfat		rw,defaults	0	0
 
-sudo reboot
+	sudo reboot
 
 For HFS+ Drive (Mac compatible AND allowing files > 4 GB)
 
-sudo apt-get install hfsplus hfsutils hfsprogs
+	sudo apt-get install hfsplus hfsutils hfsprogs
 
-sudo nano /etc/fstab
+	sudo nano /etc/fstab
 
 add the following line (adapt for actual UUID):
 
-/dev/sda1       /mnt/usb        hfsplus rw,user         0       0
+	/dev/sda1       /mnt/usb        hfsplus rw,user         0       0
 
 Remove HDD from the file server and connect it to a Mac computer running OSX.
 
 Open Terminal.
 
-diskutil list
+	diskutil list
 
 You will obtain an output similar to the following:
 
@@ -242,9 +247,10 @@ You will obtain an output similar to the following:
    4:       Microsoft Basic Data                         25.2 GB    disk0s4
 
 Note down the identifier of your OS X partition. It is of type "Apple_HFS" and usually named "Macintosh HD". In our example, it is disk0s2.
+
 To disable journaling, type the following in the terminal:
 
-sudo diskutil disableJournal volumeName
+	sudo diskutil disableJournal volumeName
 
 Where volumeName is the previously discovered identifier for OS X partition (disk0s2 in our example).
 
@@ -257,24 +263,24 @@ sudo diskutil disableJournal /dev/disk2s1
 
 Install:
 
-sudo apt-get install minidlna
+	sudo apt-get install minidlna
 
 Configure:
 
-sudo nano /etc/minidlna.conf
+	sudo nano /etc/minidlna.conf
 
 Change the media directory to this:
 
-media_dir=/mnt/usb/Movies
+	media_dir=/mnt/usb/Movies
 
 Start at boot:
 
-sudo update-rc.d minidlna defaults
+	sudo update-rc.d minidlna defaults
 
 Just start it:
 
-sudo service minidlna start
+	sudo service minidlna start
 
 Reload after adding or removing stuff from the hard drive:
 
-sudo service minidlna force-reload
+	sudo service minidlna force-reload
