@@ -151,24 +151,6 @@ test the settings. Type:
 
 	sudo testparm -s
 
-We need to tell the Raspberry Pi to use the USB audio. Type:
-
-	sudo nano /etc/modprobe.d/alsa-base.conf
-
-Change:
-
-	options snd-usb-audio index=-2
-
-to:
-
-	# options snd-usb-audio index=-2
-
-and add the following line at the end:
-
-options snd-usb-audio nrpacks=1
-
-ctrl-x, y, enter
-
 Next step is to set the Pi’s cpu to work always at its full power. This is due to the fact that mpd for an unknown reason doesn’t trigger the scaling governor to increase computing speed while in use. By enabling the “performance” option, we’ll be sure that mpd has the full power it deserves.
 
 First, we check out which power management profile we have:
