@@ -169,3 +169,88 @@ Ok, let’s put the Pi in performance mode:
 Check again with previous command to see if it is effective.
 
 	cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+
+
+### Install Mimimserver
+
+For a new installation of MinimServer on the Raspberry Pi, do the following:
+Download the file MinimServer-0.8.1-linux-armhf.tar.gz from the Downloads page to the /home/pi directory on your Raspberry Pi.
+
+Open a terminal window from the Raspberry Pi desktop or login via SSH as the 'pi' user.
+Enter the commands:   cd /home/pi   tar xf MinimServer-0.8.2a-linux-armhf.tar   minimserver/bin/setup
+If you saved your MinimServer configuration file during a previous uninstallation of MinimServer, your saved configuration file will be migrated to the new MinimServer installation.
+
+The setup command will ask whether you want to enable desktop integration for MinimServer. If you want to configure and manage MinimServer from the Pi desktop, your should enable desktop integration. This puts a MinimServer program icon on the desktop and gives you the option to start MinimServer automatically when the desktop is started. If you want to run MinimServer as a daemon background processs on the Pi and install MinimWatch on another computer to configure and manage MinimServer, you should disable desktop integration.
+
+The setup command will also ask whether you want to start MinimServer automatically. If you have enabled desktop integration and you enable automatic startup, MinimServer will be started automatically when the Pi desktop is started. If you have disabled desktop integration and you enable automatic startup, MinimServer will be started automatically when the Pi is rebooted.
+
+### Setting up Minimserver
+
+Reboot with wired ethernet enabled
+
+sudo reboot
+
+On your PC or Mac, start minimwatch and in Properties, set the path to the music library to:
+
+/mnt/usb
+
+Then Rescan the library.
+
+### Mount a usb drive
+
+create a directory for mounting the usb drive
+
+sudo mkdir /mnt/usb
+
+FAT32 Drive
+
+check the correct drive name and formatting type (formatting should be FAT32)
+
+sudo fdisk -l
+
+Edit the fstab file appropriately
+
+sudo nano /etc/fstab
+
+add the following line:
+
+/dev/sda2	/mnt/usb		vfat		rw,defaults	0	0
+
+sudo reboot
+
+For HFS+ Drive (Mac compatible AND allowing files > 4 GB)
+
+sudo apt-get install hfsplus hfsutils hfsprogs
+
+sudo nano /etc/fstab
+
+add the following line (adapt for actual UUID):
+
+/dev/sda1       /mnt/usb        hfsplus rw,user         0       0
+
+Remove HDD from the file server and connect it to a Mac computer running OSX.
+
+Open Terminal.
+
+diskutil list
+
+You will obtain an output similar to the following:
+
+/dev/disk0
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *256.1 GB   disk0
+   1:                        EFI                         209.7 MB   disk0s1
+   2:                  Apple_HFS Macintosh HD            230.0 GB   disk0s2
+   3:                 Apple_Boot Recovery HD             650.0 MB   disk0s3
+   4:       Microsoft Basic Data                         25.2 GB    disk0s4
+
+Note down the identifier of your OS X partition. It is of type "Apple_HFS" and usually named "Macintosh HD". In our example, it is disk0s2.
+To disable journaling, type the following in the terminal:
+
+sudo diskutil disableJournal volumeName
+
+Where volumeName is the previously discovered identifier for OS X partition (disk0s2 in our example).
+
+for instance:
+
+sudo diskutil disableJournal /dev/disk2s1
