@@ -290,30 +290,30 @@ Reload after adding or removing stuff from the hard drive:
 
 Source: http://allthingspi.webspace.virginmedia.com/lms.php
 
-1. Update some stuff and install some libraries. If you are prompted to reboot your Pi after this step, type reboot and hit enter.
+Update some stuff and install some libraries. If you are prompted to reboot your Pi after this step, type reboot and hit enter.
 
 	sudo apt-get update && sudo apt-get dist-upgrade 
 	sudo apt-get install libjpeg8 libpng12-0 libgif4 libexif12 libswscale2 libavcodec53
 
-2. Download Logitech Media Server and install.
+Download Logitech Media Server and install.
 
 	wget http://downloads.slimdevices.com/LogitechMediaServer_v7.7.2/logitechmediaserver_7.7.2_all.deb 
 	sudo dpkg -i logitechmediaserver_7.7.2_all.deb
 
-3. Stop the Logitech Media Server service.
+Stop the Logitech Media Server service.
 
 	sudo service logitechmediaserver stop
 
-4. Download and extract some files used for this how-to guide to save you having to build everything yourself.
+Download and extract some files used for this how-to guide to save you having to build everything yourself.
 
 	wget http://allthingspi.webspace.virginmedia.com/files/lms-rpi-raspbian.tar.gz 
 	tar -zxvf lms-rpi-raspbian.tar.gz
 
-5. Patch the bootstrap perl module.
+Patch the bootstrap perl module.
 
 	sudo patch /usr/share/perl5/Slim/bootstrap.pm lms-rpi-bootstrap.patch
 
-6. Move some files into place, create symbolic links, refresh dynamic linker bindings.
+Move some files into place, create symbolic links, refresh dynamic linker bindings.
 
 	sudo mv arm-linux-gnueabihf-thread-multi-64int /usr/share/squeezeboxserver/CPAN/arch/5.14/ 
 	sudo mv libmediascan.so.0.0.0 libfaad.so.2.0.0 /usr/local/lib 
@@ -325,11 +325,11 @@ Source: http://allthingspi.webspace.virginmedia.com/lms.php
 	sudo ln -s /usr/local/lib/libfaad.so.2.0.0 /usr/local/lib/libfaad.so.2 
 	sudo ldconfig
 
-7. Fix some permissions.
+Fix some permissions.
 
 	sudo chown -R squeezeboxserver:nogroup /usr/share/squeezeboxserver/
 
-8. Start the Logitech Media Server service.
+Start the Logitech Media Server service.
 
 	sudo service logitechmediaserver start
 
