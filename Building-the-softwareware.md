@@ -365,3 +365,37 @@ The page should eventually autoupdate and you should see that you are logged in.
 
 Now you can close the browser window.
 
+Install ickstream
+
+From: http://wiki.ickstream.com/index.php/Open_Beta_Squeezebox_Installation
+
+To be able to install the ickStream plugin for LMS you first need to setup the plugin repository.
+
+Open the LMS web interface and the LMS Settings/Plugins section and at the bottom of the page specify (copy/paste) one of the repository urls listed below depending on which platform you run LMS on
+
+   http://repository.ickstream.com/squeezebox/repository-linuxarmhf.xml
+
+Confirming Terms of Use agreement
+
+After the ickStream plugin has been installed you will need to goto LMS Settings/Advanced/ickStream and confirm the terms of use agreement for the Squeezebox players which are connected to your LMS server.
+Login/Register account on ickStream Music Platform
+
+To login/register to ickStream Music Platform you have to goto LMS Settings/Advanced/ickStream and select the Login to ickStream Music Platform link. You will be able to login using your Google, Facebook account, one of your streaming service accounts or by using the ickStream Cloud login mechanism which will let you register on ickStream using an e-mail and password of your choice.
+
+![Ickstream](http://wiki.ickstream.com/images/2/21/IckPluginSettings.png)
+
+Adding services to your ickStream Music Platform account
+
+After you have registered on ickStream Music Platform you will need to add some services to your account, this is done through our account management application which you can reach from the links in LMS Settings/Advanced/ickStream or by going directly to https://cloud.ickstream.com with your web browser.
+Login and select the Services section and add the services you want to use.
+
+![Ickstream](http://wiki.ickstream.com/images/thumb/b/b7/IckCloudServicesSection.png/800px-IckCloudServicesSection.png)
+
+Currently you might have to restart LMS for the new services to automatically appear in the My Apps menu on your Squeezebox.
+
+You have now setup your Squeezebox to use ickStream Music Platform and will be able to reach the ickStream provided content through My Apps/ickStream menu on your Squeezebox.
+
+![Ickstream](http://wiki.ickstream.com/images/thumb/a/a0/IckPluginMyApps.png/700px-IckPluginMyApps.png)
+![Ickstream](http://wiki.ickstream.com/images/thumb/0/05/IckPluginMyAppsIckStream.png/400px-IckPluginMyAppsIckStream.png)
+
+We appreciate any feedback, both positive and negative, so we want to encourage you to let us know what you think about ickStream Music Platform and if you would like to see some changes. The easiest way to provide us with feedback is to use our discussion forum and its [Squeezebox Open beta section](http://forum.ickstream.com/viewforum.php?f=11).
