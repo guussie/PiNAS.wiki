@@ -120,13 +120,14 @@ un-comment all printing
 	browsable = yes
 
 add two new sections [root] and [usb]
+
 	[root]
     		comment = Root
     		path = /
     		writable = yes
     		force user = root
     		force group = root
-
+	
 	[usb]
     		comment = Root
     		path = /mnt/usb
@@ -256,7 +257,7 @@ Where volumeName is the previously discovered identifier for OS X partition (dis
 
 for instance:
 
-sudo diskutil disableJournal /dev/disk2s1
+	sudo diskutil disableJournal /dev/disk2s1
 
 
 ### Install Minidlna
@@ -284,3 +285,83 @@ Just start it:
 Reload after adding or removing stuff from the hard drive:
 
 	sudo service minidlna force-reload
+
+### Install Logitech Media Server
+
+Source: http://allthingspi.webspace.virginmedia.com/lms.php
+
+1. Update some stuff and install some libraries. If you are prompted to reboot your Pi after this step, type reboot and hit enter.
+
+	sudo apt-get update && sudo apt-get dist-upgrade 
+	sudo apt-get install libjpeg8 libpng12-0 libgif4 libexif12 libswscale2 libavcodec53
+
+2. Download Logitech Media Server and install.
+
+	wget http://downloads.slimdevices.com/LogitechMediaServer_v7.7.2/logitechmediaserver_7.7.2_all.deb 
+	sudo dpkg -i logitechmediaserver_7.7.2_all.deb
+
+3. Stop the Logitech Media Server service.
+
+	sudo service logitechmediaserver stop
+
+4. Download and extract some files used for this how-to guide to save you having to build everything yourself.
+
+	wget http://allthingspi.webspace.virginmedia.com/files/lms-rpi-raspbian.tar.gz 
+	tar -zxvf lms-rpi-raspbian.tar.gz
+
+5. Patch the bootstrap perl module.
+
+	sudo patch /usr/share/perl5/Slim/bootstrap.pm lms-rpi-bootstrap.patch
+
+6. Move some files into place, create symbolic links, refresh dynamic linker bindings.
+
+	sudo mv arm-linux-gnueabihf-thread-multi-64int /usr/share/squeezeboxserver/CPAN/arch/5.14/ 
+	sudo mv libmediascan.so.0.0.0 libfaad.so.2.0.0 /usr/local/lib 
+	sudo mv /usr/share/squeezeboxserver/Bin/arm-linux/faad /usr/share/squeezeboxserver/Bin/arm-linux/faad.old 
+	sudo mv faad /usr/share/squeezeboxserver/Bin/arm-linux 
+	sudo ln -s /usr/local/lib/libmediascan.so.0.0.0 /usr/local/lib/libmediascan.so 
+	sudo ln -s /usr/local/lib/libmediascan.so.0.0.0 /usr/local/lib/libmediascan.so.0 
+	sudo ln -s /usr/local/lib/libfaad.so.2.0.0 /usr/local/lib/libfaad.so 
+	sudo ln -s /usr/local/lib/libfaad.so.2.0.0 /usr/local/lib/libfaad.so.2 
+	sudo ldconfig
+
+7. Fix some permissions.
+
+	sudo chown -R squeezeboxserver:nogroup /usr/share/squeezeboxserver/
+
+8. Start the Logitech Media Server service.
+
+	sudo service logitechmediaserver start
+
+This is what you will now need to do:
+
+On a computer connected to your network, open a Browser and connect to the LMS:
+
+	http://<pi.address.her>:9000
+
+In the lower right corner, click on Settings.
+
+Click the Plugins tab.
+
+In the Active Plugins, deactivate the Spotify plugin in case it is activated.
+
+Scroll all the way down and tick the box for “Show all 3rd party plugins”.
+
+Click Apply at the lower right bottom.
+
+If the page does not autoupdate, update the page manually.
+
+In the 3rd party plugins list, activate the Spotify plugin by Triode.
+
+Click Apply at the lower right corner.
+
+If the page does not autoupdate, update the page manually.
+
+Now find the Triode Spotify plugin and lick on “Settings” (to the right).
+
+Enter your Spotify login and password and click “Apply”. If you don’t have a Spotify Premium user account, you can create one here: www.spotify.com. You can test the service for 30 days.
+
+The page should eventually autoupdate and you should see that you are logged in.
+
+Now you can close the browser window.
+
