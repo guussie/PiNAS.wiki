@@ -21,7 +21,7 @@ Go to Terminal
 
 Type the following command:
 
-	sudo dd bs=1m if=~/Downloads/2014-12-24-wheezy-raspbian.img of=/dev/rdisk1
+	sudo dd bs=1m if=~/Downloads/2015-09-24-raspbian-jessie.img of=/dev/rdisk1
 
 Change the name of the downloaded image file and the disk name as appropriate.
 
