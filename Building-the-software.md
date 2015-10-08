@@ -55,11 +55,11 @@ Type the following command:
 	sudo raspi-config
 
 using the menu, set locale to en_GB.UTF-8
-set correct time zone
+set the correct time zone
 expand the root partition to fill the drive
-update raspi-config
-set memory share to 16 (no display will be used)
-change host name to Classik (or other)
+set the Raspberry Pi to use the command line including password
+set memory share to 0 (no display will be used)
+change host name to MyServer (or other)
 
 Save the changes by rebooting the Raspberry Pi.
 
