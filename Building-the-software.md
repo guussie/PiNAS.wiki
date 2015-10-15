@@ -399,3 +399,42 @@ You have now setup your Squeezebox to use ickStream Music Platform and will be a
 ![Ickstream](http://wiki.ickstream.com/images/thumb/0/05/IckPluginMyAppsIckStream.png/400px-IckPluginMyAppsIckStream.png)
 
 We appreciate any feedback, both positive and negative, so we want to encourage you to let us know what you think about ickStream Music Platform and if you would like to see some changes. The easiest way to provide us with feedback is to use our discussion forum and its [Squeezebox Open beta section](http://forum.ickstream.com/viewforum.php?f=11).
+
+
+#Install Plex
+
+Source: [htpcguides](http://www.htpcguides.com/install-plex-media-server-on-raspberry-pi-2/)
+
+Make sure you use a Raspberry Pi Model 2 with at least 8GB hard disk, running Debian Jessie!
+
+Enable https:
+
+	sudo apt-get update && sudo apt-get install apt-transport-https -y --force-yes
+
+Grab uglymaoo's gig key for the repository:
+
+	wget -O - https://dev2day.de/pms/dev2day-pms.gpg.key | sudo apt-key add -
+
+Add uglymaoo's repository:
+
+	https://dev2day.de/pms/ jessie main" | sudo tee /etc/apt/sources.list.d/pms.list
+
+Update the package lists:
+
+	sudo apt-get update
+
+Install Plex Media Server:
+
+	sudo apt-get install plexmediaserver -y
+
+If there is a newer version, you can install it with this command:
+
+	sudo apt-get update && sudo apt-get upgrade -y
+
+You can now access the Plex server through the web interface:
+
+	http://ip.address:32400/web
+
+Set up the Plex server as per the instructions on the Plex web site:
+
+[Plex](http://www.plex.tv)
