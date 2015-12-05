@@ -147,6 +147,11 @@ restart the Samba service. Type:
 
 	sudo service samba restart
 
+when you run Jessie, restart the following services manually:
+
+	sudo service smbd restart
+	sudo service nmbd restart
+
 test the settings. Type:
 
 	sudo testparm -s
