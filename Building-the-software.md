@@ -443,3 +443,24 @@ You can now access the Plex server through the web interface:
 Set up the Plex server as per the instructions on the Plex web site:
 
 [Plex](http://www.plex.tv)
+
+###Transcoding a stream from MinimServer
+
+Install support for mp3:
+
+    sudo apt-get install libavcodec-extra-56
+
+Install Libav:
+
+    sudo apt-get install libav-tools
+
+In MinimWatch, select Properties, then select the System tab.
+
+In stream.transcode, enter alac:wav (or any other combination as explained on the MinimServer web site)
+
+In stream.converter, enter avconv
+
+Click apply. If you don't get an error message, everything is OK.
+
+Restart MinimServer using MinimWatch.
+
