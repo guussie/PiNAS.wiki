@@ -9,32 +9,83 @@ Features:
 * DLNA video server using ReadyMedia (formerly known as miniDLNA) http://sourceforge.net/projects/minidlna/
 * streaming services server using Logitech Media Server (LMS)
 
-Install Debian lite.
+# Install Debian lite.
 
 Run raspi-config
 
     sudo raspi-config
 
-Create some folders:
+# Set up the usb disk:
 
-    sudo mkdir /mnt/usb
+Source: [http://www.techjawab.com/2013/06/how-to-setup-mount-auto-mount-usb-hard.html](http://www.techjawab.com/2013/06/how-to-setup-mount-auto-mount-usb-hard.html):
+
+Install the ntfs software that allows read and write access:
+
+    sudo apt-get install ntfs-3g
+    ls -l /dev/disk/by-uuid/
+
+You will see something like the following:
+
+    lrwxrwxrwx 1 root root 10 Jan  1  1970 0AC4D607C4D5F543 -> ../../sda1
+
+Note down the value of the UUID --> 0AC4D607C4D5F543
+
+Create a location for mount point:
+
+    sudo mkdir /media/usb
+
+Give proper permission:
+
+    sudo chmod 770 /media/usb
+
+Get the uid, gid for pi user and group with id command (usually 1000)
+
+    id
+
+Mount the USB Drive and then check if it is accessible at /media/usb
+
+    sudo mount -t ntfs-3g -o uid=1000,gid=1000,umask=007 /dev/sda1 /media/usb
+
+Make sure you don't just copy the above line but check the name of your drive (sda1, sda2...).
+
+Use:
+
+ntfs-3g for NTFS Drives
+vfat for FAT32 Drives
+ext4 for ext4 Drives
+
+Now, configure RasPi to do this after every reboot:
+
+    sudo cp /etc/fstab /etc/fstab.backup
+    sudo nano /etc/fstab
+
+Add the mount information in the fstab file (replace UUID with your own):
+
+    UUID=0AC4D607C4D5F543 /media/usb ntfs-3g uid=1000,gid=1000,umask=007 0 0
+
+Reboot
+
+    sudo reboot
+
+Create some subfolders:
+
     sudo mkdir /mnt/usb/music
     sudo mkdir /mnt/usb/movies
     sudo mkdir /mnt/usb/tvshows
 
-Install samba.
+# Install samba:
 
     cd
     sudo apt-get install samba samba-common-bin
     sudo nano /etc/samba/smb.conf
     
-in the Athentication section make sure:
+In the Athentication section make sure:
 
     [homes]
     read only = no  (this way you can copy files to the RPI)
     browsable = yes
 
-add new section [usb] at the end of the file:
+Add new section [usb] at the end of the file:
 
     [usb]
         comment = USB
@@ -49,22 +100,22 @@ add new section [usb] at the end of the file:
 
 ctrl-x and Save.
 
-allow user pi to be a Samba user. Type:
+Allow user pi to be a Samba user. Type:
 
     sudo smbpasswd -a pi
 
 enter password “yourpassword” twice.
 
-restart the Samba service. Type:
+Restart the Samba service:
 
     sudo service smbd restart
     sudo service nmbd restart
 
-Test the settings. Type:
+Test the settings:
 
     sudo testparm -s
 
-Install minimserver:
+# Install MinimServer:
 
 Source: [MinimSever](http://www.minimserver.com)
 
@@ -72,22 +123,34 @@ First install java:
 
     sudo apt-get install oracle-java7-jdk
 
-Download the appropriate minimsedver version from the minimsedver web site and copy it to the home directory (using Samba):
+Download the appropriate minimserver version from the minimsedver web site and copy it to the home directory (using Samba):
 
-    cd /home/pi 
+    cd /home/pi
     tar xf MinimServer-0.8.4-linux-armhf.tar.gz
 
-Now setup MinimServer:
+In the download and copy process, the first extraction may already happen. In that case:
+
+    tar xf MinimServer-0.8.4-linux-armhf.tar
+ 
+Setup MinimServer:
 
     minimserver/bin/setup
 
-Now start minmserver:
+Point MinimServer to:
+
+    /mnt/usb/music
+
+Start MinimServer:
 
     minimserver/bin/startc
 
-Minimserver will start automatically after you reboot your Raspberry Pi.
+MinimServer will start automatically after you reboot your Raspberry Pi.
 
-Install Plex. Source: [https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3](https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3)
+**In case you plan to use MinimServer regularly, consider donating an amount to the author of MinimServer.**
+
+# Install Plex.
+
+Source: [https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3](https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3)
 
 Run Plex once (in a browser):
 
