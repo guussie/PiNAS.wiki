@@ -15,7 +15,7 @@ Run raspi-config
 
     sudo raspi-config
 
-# Set up the usb disk:
+### Set up the usb disk:
 
 Source: [http://www.techjawab.com/2013/06/how-to-setup-mount-auto-mount-usb-hard.html](http://www.techjawab.com/2013/06/how-to-setup-mount-auto-mount-usb-hard.html):
 
@@ -73,7 +73,7 @@ Create some subfolders:
     sudo mkdir /mnt/usb/movies
     sudo mkdir /mnt/usb/tvshows
 
-# Install samba:
+### Install samba:
 
     cd
     sudo apt-get install samba samba-common-bin
@@ -115,7 +115,7 @@ Test the settings:
 
     sudo testparm -s
 
-# Install MinimServer:
+### Install MinimServer:
 
 Source: [MinimServer](http://www.minimserver.com)
 
@@ -148,7 +148,7 @@ MinimServer will start automatically after you reboot your Raspberry Pi.
 
 **In case you plan to use MinimServer regularly, consider donating an amount to the author of MinimServer.**
 
-# Install Plex.
+### Install Plex.
 
 Source: [https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3](https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3)
 
