@@ -9,7 +9,7 @@ Features:
 * DLNA video server using ReadyMedia (formerly known as miniDLNA) http://sourceforge.net/projects/minidlna/
 * streaming services server using Logitech Media Server (LMS)
 
-# Install Debian lite.
+### Install Debian lite.
 
 Run raspi-config
 
