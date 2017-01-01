@@ -117,7 +117,7 @@ Test the settings:
 
 # Install MinimServer:
 
-Source: [MinimSever](http://www.minimserver.com)
+Source: [MinimServer](http://www.minimserver.com)
 
 First install java:
 
