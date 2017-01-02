@@ -152,6 +152,15 @@ MinimServer will start automatically after you reboot your Raspberry Pi.
 
 Source: [https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3](https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3)
 
+    sudo apt-get update && sudo apt-get upgrade -y
+    sudo apt-get update && sudo apt-get dist-upgrade
+    sudo apt-get install apt-transport-https -y --force-yes
+    wget -O - https://dev2day.de/pms/dev2day-pms.gpg.key  | sudo apt-key add -
+    echo "deb https://dev2day.de/pms/ jessie main" | sudo tee /etc/apt/sources.list.d/pms.list
+    sudo apt-get update
+    sudo apt-get install -t jessie plexmediaserver -y
+    sudo reboot
+
 Run Plex once (in a browser):
 
     http://<192.168.0.5>:32400/web/index.html#!/dashboard
@@ -172,4 +181,5 @@ Now set up Plex using the web interface (in a browser):
 
     http://<192.168.0.5>:32400/web/index.html#!/dashboard
 
-Change the server address appropriately.
+(Change the server address appropriately)
+
