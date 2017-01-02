@@ -6,8 +6,7 @@ Features:
 
 * uPnP music server using www.minimserver.com
 * Video server using Plex Media Server
-* DLNA video server using ReadyMedia (formerly known as miniDLNA) http://sourceforge.net/projects/minidlna/
-* streaming services server using Logitech Media Server (LMS)
+* streaming services server using Logitech Media Server (LMS. See this page for instructions: [https://github.com/guussie/PiDS/wiki/06.-Building-the-software](https://github.com/guussie/PiDS/wiki/06.-Building-the-software) 
 
 ### Install Debian lite.
 
@@ -150,7 +149,11 @@ MinimServer will start automatically after you reboot your Raspberry Pi.
 
 ### Install Plex.
 
-Source: [https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3](https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3)
+Sources:
+
+[https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3](https://www.element14.com/community/community/raspberry-pi/raspberrypi_projects/blog/2016/03/11/a-more-powerful-plex-media-server-using-raspberry-pi-3)
+
+[http://askubuntu.com/questions/293704/how-to-make-folders-seen-by-plex](http://askubuntu.com/questions/293704/how-to-make-folders-seen-by-plex)
 
     sudo apt-get update && sudo apt-get upgrade -y
     sudo apt-get update && sudo apt-get dist-upgrade
