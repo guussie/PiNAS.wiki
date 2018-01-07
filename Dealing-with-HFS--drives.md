@@ -38,7 +38,15 @@ Mount the drive:
 
 sudo mount -t hfsplus -o force,rw /dev/sda1 /mnt/usb
 
-(replace xxxxxxxxx with the UUID you found previously)
+Make the mount permanent (on boot):
+
+    sudo nano /etc/fstab
+
+Add the following line at the end of the file:
+
+    /dev/sdXY /mnt/usb hfsplus force,rw,exec,user,auto 0 0
+
+Change X and Y appropriately
 
 # Troubleshooting
 
@@ -147,4 +155,3 @@ Execute the following commands
     sudo chmod 646 udisks-glue.service
     sudo systemctl enable udisks-glue.service
     sudo systemtcl start udisks-glue.service
-
