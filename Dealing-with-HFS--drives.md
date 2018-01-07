@@ -1,5 +1,3 @@
-## Dealing with HFS+ drives
-
 # Disable journaling
 
 Read/write access only works with drives on which journaling is disabled. If your drive has journaling enabled, first connect it to your Mac, open a terminal window and disable journaling:
