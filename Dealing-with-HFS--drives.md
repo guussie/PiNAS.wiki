@@ -140,8 +140,9 @@ Paste the following text:
     [Install]
     WantedBy = multi-user.target
 
-    sudo chmod 755 udisks-glue.service
+Execute the following commands
 
+    sudo chmod 755 udisks-glue.service
     sudo systemctl enable media udisks-glue.service
     sudo systemtcl start media udisks-glue.service
 
