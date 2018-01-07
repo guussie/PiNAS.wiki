@@ -1,3 +1,7 @@
+Sources:
+
+[https://www.raspberrypi.org/forums/viewtopic.php?f=91&t=60437](https://www.raspberrypi.org/forums/viewtopic.php?f=91&t=60437)
+
 # Disable journaling
 
 Read/write access only works with drives on which journaling is disabled. If your drive has journaling enabled, first connect it to your Mac, open a terminal window and disable journaling:
