@@ -142,7 +142,7 @@ Paste the following text:
 
 Execute the following commands
 
-    sudo chmod 755 udisks-glue.service
+    sudo chmod +x udisks-glue.service
     sudo systemctl enable media udisks-glue.service
     sudo systemtcl start media udisks-glue.service
 
