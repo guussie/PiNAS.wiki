@@ -28,7 +28,7 @@ Identify the UUID of your drive:
 
 Run the following check:
 
-    sudo fsck.hfsplus /dev/sda2
+    sudo fsck.hfsplus -f /dev/sda2
 
 (replace sda2 with the name of your drive)
 
@@ -36,7 +36,7 @@ Reboot.
 
 Mount the drive:
 
-UUID = xxxxxxxxx      /mnt/usb     hfplus   defaults,uid=1000,rw   0   0
+sudo mount -t hfsplus -o force,rw /dev/sda1 /mnt/usb
 
 (replace xxxxxxxxx with the UUID you found previously)
 
@@ -147,5 +147,4 @@ Execute the following commands
     sudo chmod 646 udisks-glue.service
     sudo systemctl enable udisks-glue.service
     sudo systemtcl start udisks-glue.service
-
 
