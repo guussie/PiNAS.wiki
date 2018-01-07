@@ -6,6 +6,8 @@ Sources:
 
 [https://myles.sh/automating-external-storage-backups-with-udisks-glue/](https://myles.sh/automating-external-storage-backups-with-udisks-glue/)
 
+[http://www.badbox.de/2016/10/mount-hfs-on-raspberry-pi/](http://www.badbox.de/2016/10/mount-hfs-on-raspberry-pi/)
+
 # Disable journaling
 
 Read/write access only works with drives on which journaling is disabled. If your drive has journaling enabled, first connect it to your Mac, open a terminal window and disable journaling:
