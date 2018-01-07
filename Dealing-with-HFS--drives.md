@@ -1,4 +1,4 @@
-### Dealing with HFS+ drives
+## Dealing with HFS+ drives
 
 # Disable journaling
 
@@ -31,6 +31,9 @@ Reboot.
 Mount the drive:
 
 UUID = xxxxxxxxx      /mnt/usb     hfplus   defaults,uid=1000,rw   0   0
+
+(replace xxxxxxxxx with the UUID you found previously)
+
 # Troubleshooting
 
 If you can't write to the drive, issue the following command:
