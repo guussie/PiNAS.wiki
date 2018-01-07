@@ -1,7 +1,10 @@
 Sources:
 
 [https://www.raspberrypi.org/forums/viewtopic.php?f=91&t=60437](https://www.raspberrypi.org/forums/viewtopic.php?f=91&t=60437)
-[https://jaysonlorenzen.wordpress.com/2010/09/13/linux-unable-to-write-to-non-journaled-hfsplus-drive/](https://jaysonlorenzen.wordpress.com/2010/09/13/linux-unable-to-write-to-non-journaled-hfsplus-drive/)
+
+[https://jaysonlorenzen.wordpress.com/2010/09/13/linux-unable-to-write-to-non-journaled-hfsplus-drive/]
+(https://jaysonlorenzen.wordpress.com/2010/09/13/linux-unable-to-write-to-non-journaled-hfsplus-drive/)
+
 [https://myles.sh/automating-external-storage-backups-with-udisks-glue/](https://myles.sh/automating-external-storage-backups-with-udisks-glue/)
 
 # Disable journaling
