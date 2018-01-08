@@ -145,6 +145,16 @@ Start MinimServer:
 
 MinimServer will start automatically after you reboot your Raspberry Pi.
 
+MinimServer features an option to transcode your files before streaming. In case you use a powerful Raspberry Pi (like version 2 or 3) you can try this. Everything is explained in detail on the MinimServer web site, but below you find the instructions how to transcode from ALAC to wav.
+
+The first thing you need to do is to active MinimStreamer. You do this by first installing MinimWatch on any of your machines, then find your MinimServer installation, click on Properties, then click on the Packages tab. Here you and the option to install MinimStreamer.
+
+Once MinimStreamer has been installed, you need to install some additional tools on the Raspberry Pi:
+
+    sudo apt-get install libav-tools
+
+Now go back to MinimWatch. Click Properties, then click System. In the stream.converter property, enter avconv. In the stream.transcode property, enter alas:wav24. There are many other options and you can find all possibilities [here](http://minimstreamer.com/userguide.html#Stream%20converter%20program).
+
 **In case you plan to use MinimServer regularly, consider donating an amount to the author of MinimServer.**
 
 ### Install Plex.
@@ -185,4 +195,3 @@ Now set up Plex using the web interface (in a browser):
     http://<192.168.0.5>:32400/web/index.html#!/dashboard
 
 (Change the server address appropriately)
-
