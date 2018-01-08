@@ -120,7 +120,7 @@ Source: [MinimServer](http://www.minimserver.com)
 
 First install java:
 
-    sudo apt-get install oracle-java7-jdk
+    sudo apt-get install oracle-java8-jdk
 
 Download the appropriate minimserver version from the minimsedver web site and copy it to the home directory (using Samba):
 
@@ -160,6 +160,10 @@ Now go back to MinimWatch. Click Properties, then click System. In the stream.co
 In the stream.transcode property, enter
 
     alac:wav24
+
+or, for instance
+
+    alac:wav24, aac:wav24, mp3:wav24
 
 There are many other options and you can find all possibilities [here](http://minimstreamer.com/userguide.html#Stream%20converter%20program).
 
