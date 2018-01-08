@@ -153,7 +153,15 @@ Once MinimStreamer has been installed, you need to install some additional tools
 
     sudo apt-get install libav-tools
 
-Now go back to MinimWatch. Click Properties, then click System. In the stream.converter property, enter avconv. In the stream.transcode property, enter alas:wav24. There are many other options and you can find all possibilities [here](http://minimstreamer.com/userguide.html#Stream%20converter%20program).
+Now go back to MinimWatch. Click Properties, then click System. In the stream.converter property, enter
+
+    avconv
+
+In the stream.transcode property, enter
+
+    alac:wav24
+
+There are many other options and you can find all possibilities [here](http://minimstreamer.com/userguide.html#Stream%20converter%20program).
 
 **In case you plan to use MinimServer regularly, consider donating an amount to the author of MinimServer.**
 
