@@ -207,3 +207,22 @@ Now set up Plex using the web interface (in a browser):
     http://<192.168.0.5>:32400/web/index.html#!/dashboard
 
 (Change the server address appropriately)
+
+### Access rights
+
+If you have problems with access right, you can change the rights and ownership of a whole directory/folder structure as follows:
+
+Change ownership:
+
+    sudo chown pi * -R
+
+(change pi for the owner you want to designate)
+
+Change group ownership:
+
+    sudo chgrp pi * -R
+
+Change file permissions to everything:
+
+    sudo chmod 777 * - R
+
