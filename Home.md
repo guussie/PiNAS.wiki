@@ -226,3 +226,18 @@ Change file permissions to everything:
 
     sudo chmod 777 * - R
 
+### Adding RPI-Monitor
+
+Instructions for installation can be found here:
+
+[RPi-Monitor installation](https://rpi-experiences.blogspot.com/p/rpi-monitor-installation.html)
+
+To edit the web UI:
+
+    sudo nano /etc/rpimonitor/data.conf
+
+To edit web pages, go here:
+
+    cd /usr/share/rpimonitor/web
+
+
