@@ -8,6 +8,10 @@ Features:
 * Video server using Plex Media Server
 * streaming services server using Logitech Media Server LMS. See this page for instructions: [https://github.com/guussie/PiDS/wiki/06.-Building-the-software](https://github.com/guussie/PiDS/wiki/06.-Building-the-software) 
 
+Sources:
+
+[https://www.makeuseof.com/tag/turn-your-raspberry-pi-into-a-nas-box/](https://www.makeuseof.com/tag/turn-your-raspberry-pi-into-a-nas-box/)
+
 ### Install Debian lite.
 
 Run raspi-config
