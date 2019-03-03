@@ -242,6 +242,6 @@ To edit the web UI:
 
 To edit web pages, go here:
 
-    cd /usr/share/rpimonitor/web
+    cd /usr/share/rpimonitor/web/addons
 
 
