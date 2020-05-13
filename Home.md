@@ -236,6 +236,10 @@ Instructions for installation can be found here:
 
 [RPi-Monitor installation](https://rpi-experiences.blogspot.com/p/rpi-monitor-installation.html)
 
+Initial access through:
+
+    yourrpi.local:8888
+
 To edit the web UI:
 
     sudo nano /etc/rpimonitor/data.conf
