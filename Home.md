@@ -20,8 +20,6 @@ Run raspi-config
 
 ### Set up the usb disk:
 
-Source: [http://www.techjawab.com/2013/06/how-to-setup-mount-auto-mount-usb-hard.html](http://www.techjawab.com/2013/06/how-to-setup-mount-auto-mount-usb-hard.html):
-
 Install the ntfs software that allows read and write access:
 
     sudo apt-get install ntfs-3g
